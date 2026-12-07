@@ -1,9 +1,16 @@
 namespace SunamoCSharp;
 
-// EN: Variable names have been checked and replaced with self-descriptive names
-// CZ: Názvy proměnných byly zkontrolovány a nahrazeny samopopisnými názvy
 public static partial class CSharpHelper
 {
+    /// <summary>
+    /// Get dictionary values from two list key value.
+    /// </summary>
+    /// <param name="tabCount">The tab count.</param>
+    /// <param name="nameDictionary">The name dictionary.</param>
+    /// <param name="keys">The keys.</param>
+    /// <param name="values">The values.</param>
+    /// <param name="argument">The argument.</param>
+    /// <returns>The get dictionary values from two list key value result.</returns>
     public static string GetDictionaryValuesFromTwoList<Key, Value>(int tabCount, string nameDictionary, List<Key> keys, List<Value> values, CSharpGeneratorArgs argument) where Key : notnull
     {
         CSharpGenerator csg = new CSharpGenerator();
@@ -11,6 +18,14 @@ public static partial class CSharpHelper
         return csg.ToString();
     }
 
+    /// <summary>
+    /// Get dictionary values from random value key value.
+    /// </summary>
+    /// <param name="tabCount">The tab count.</param>
+    /// <param name="nameDictionary">The name dictionary.</param>
+    /// <param name="keys">The keys.</param>
+    /// <param name="randomValue">The random value.</param>
+    /// <returns>The get dictionary values from random value key value result.</returns>
     public static string GetDictionaryValuesFromRandomValue<Key, Value>(int tabCount, string nameDictionary, List<Key> keys, Func<Value> randomValue) where Key : notnull
     {
         CSharpGenerator csg = new CSharpGenerator();
@@ -18,9 +33,12 @@ public static partial class CSharpHelper
         return csg.ToString();
     }
 
-    //public static string GetDictionary(string nameDictionary)
-    //{
-    //}
+    /// <summary>
+    /// Remove xml doc comments except summary.
+    /// </summary>
+    /// <param name="list">The list.</param>
+    /// <param name="removedAnything">The removed anything.</param>
+    /// <returns>The remove xml doc comments except summary result.</returns>
     public static string RemoveXmlDocCommentsExceptSummary(List<string> list, ref bool removedAnything)
     {
         removedAnything = false;
@@ -37,6 +55,11 @@ public static partial class CSharpHelper
         return string.Join(Environment.NewLine, list); //string.Join(Environment.NewLine, list);
     }
 
+    /// <summary>
+    /// Remove xml doc comments.
+    /// </summary>
+    /// <param name="list">The list.</param>
+    /// <returns>The remove xml doc comments result.</returns>
     public static string RemoveXmlDocComments(List<string> list)
     {
         ThrowEx.NotImplementedMethod();
@@ -51,6 +74,14 @@ public static partial class CSharpHelper
         return text;
     }
 
+    /// <summary>
+    /// Remove comments.
+    /// </summary>
+    /// <param name="listOrString">The list or string.</param>
+    /// <param name="line">The line.</param>
+    /// <param name="block">The block.</param>
+    /// <param name="keepLinesNumbers">The keep lines numbers.</param>
+    /// <returns>The remove comments result.</returns>
     public static string RemoveComments(string listOrString, bool line = true, bool block = true, bool keepLinesNumbers = false)
     {
         if (keepLinesNumbers)
@@ -86,11 +117,11 @@ public static partial class CSharpHelper
                     if (current == '*' && next == '/')
                     {
                         inMultiLineComment = false;
-                        reader.Read(); // Přečteme '/'
+                        reader.Read(); // We read '/'
                     }
                     else if (current == '\n')
                     {
-                        output += current; // Přidáme nový řádek do výstupu
+                        output += current; // We add a new line to the output
                     }
                 }
                 else
@@ -98,12 +129,12 @@ public static partial class CSharpHelper
                     if (current == '/' && next == '/')
                     {
                         inSingleLineComment = true;
-                        reader.Read(); // Přečteme '/'
+                        reader.Read(); // We read '/'
                     }
                     else if (current == '/' && next == '*')
                     {
                         inMultiLineComment = true;
-                        reader.Read(); // Přečteme '*'
+                        reader.Read(); // We read '*'
                     }
                     else
                     {
@@ -116,6 +147,14 @@ public static partial class CSharpHelper
         return output;
     }
 
+    /// <summary>
+    /// Remove comments.
+    /// </summary>
+    /// <param name="listOrString">The list or string.</param>
+    /// <param name="line">The line.</param>
+    /// <param name="block">The block.</param>
+    /// <param name="keepLinesNumbers">The keep lines numbers.</param>
+    /// <returns>The remove comments result.</returns>
     public static List<string> RemoveComments(List<string> listOrString, bool line = true, bool block = true, bool keepLinesNumbers = false)
     {
         if (keepLinesNumbers)
@@ -133,16 +172,18 @@ public static partial class CSharpHelper
             listOrString = SHGetLines.GetLines(RemoveBlockComments(string.Join(Environment.NewLine, listOrString)));
         }
 
-        //var list = CastHelper.ToListString(listOrString);
-        //jak jsem mohl být takový debil argument dát to tady - na co tady trimovat?
-        //CA.Trim(listOrString);
+        // how could I be such an idiot to put the argument here - what is there to trim here?
         return listOrString;
     }
 
     // Direct edit
+    /// <summary>
+    /// Remove line comments.
+    /// </summary>
+    /// <param name="list">The list.</param>
+    /// <returns>The remove line comments result.</returns>
     public static List<string> RemoveLineComments(List<string> list)
     {
-        //List<string> list = CastHelper.ToListString(listOrString);
         for (int i = list.Count - 1; i >= 0; i--)
         {
             list[i] = SHParts.RemoveAfterFirst(list[i], "//");
@@ -157,6 +198,11 @@ public static partial class CSharpHelper
     const string strings = @"""((\\[^\n]|[^""\n])*)""";
     const string verbatimStrings = @"@(""[^""]*"")+";
 
+    /// <summary>
+    /// Remove block comments.
+    /// </summary>
+    /// <param name="str">The str.</param>
+    /// <returns>The remove block comments result.</returns>
     public static string RemoveBlockComments(string str)
     {
         str = Regex.Replace(str, blockComments + "|" + lineComments + "|" + strings + "|" + verbatimStrings, me =>
@@ -169,26 +215,41 @@ public static partial class CSharpHelper
         return str;
     }
 
+    /// <summary>
+    /// Get dictionary string object value.
+    /// </summary>
+    /// <typeparam name="Value">The type Value.</typeparam>
+    /// <param name="tabCount">The tab count.</param>
+    /// <param name="keys">The keys.</param>
+    /// <param name="values">The values.</param>
+    /// <param name="nameDictionary">The name dictionary.</param>
+    /// <param name="argument">The argument.</param>
+    /// <returns>The get dictionary string object value result.</returns>
     public static string GetDictionaryStringObject<Value>(int tabCount, List<string> keys, List<Value> values, string nameDictionary, CSharpGeneratorArgs argument)
     {
-        int pocetTabu = 0;
+        int localTabCount = 0;
         CSharpGenerator gen = new CSharpGenerator();
         gen.DictionaryFromTwoList<string, Value>(tabCount, nameDictionary, keys, values, argument);
         if (argument.CheckForNull)
         {
-            gen.If(pocetTabu, nameDictionary + " " + "== null");
+            gen.If(localTabCount, nameDictionary + " " + "== null");
         }
 
-        gen.GetDictionaryValuesFromDictionary<string, Value>(pocetTabu, nameDictionary, DictionaryHelper.GetDictionary<string, Value>(keys, values));
+        gen.GetDictionaryValuesFromDictionary<string, Value>(localTabCount, nameDictionary, DictionaryHelper.GetDictionary<string, Value>(keys, values));
         if (argument.CheckForNull)
         {
-            gen.EndBrace(pocetTabu);
+            gen.EndBrace(localTabCount);
         }
 
         string result = gen.ToString();
         return result;
     }
 
+    /// <summary>
+    /// Default value for type sq lite.
+    /// </summary>
+    /// <param name="type">The type.</param>
+    /// <returns>The default value for type sq lite result.</returns>
     public static string DefaultValueForTypeSqLite(string type)
     {
         if (type.Contains("."))
@@ -205,10 +266,10 @@ public static partial class CSharpHelper
             case "REAL":
                 return "0.0";
             case "DATETIME":
-                // Původně tu bylo MinValue kvůli SQLite ale dohodl jsem se že SQLite už nebudu používat argument proto si ušetřím value kódu práci text MSSQL
+                // MinValue was originally here because of SQLite but I agreed with myself that I will no longer use SQLite, so with this argument I save value code work text MSSQL
                 return "DateTime.MinValue";
             case "BLOB":
-                // Podporovaný typ pouze value desktopových aplikacích, kde není lsožka sbf
+                // Supported type only in desktop applications where there is no sbf folder
                 return "null";
             default:
                 ThrowEx.NotImplementedCase(type);
