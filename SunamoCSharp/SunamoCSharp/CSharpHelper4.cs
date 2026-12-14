@@ -1,15 +1,18 @@
 namespace SunamoCSharp;
 
-// EN: Variable names have been checked and replaced with self-descriptive names
-// CZ: Názvy proměnných byly zkontrolovány a nahrazeny samopopisnými názvy
 public static partial class CSharpHelper
 {
-    // CsKeywordsList je internal — veřejný vstup pro konzumenty balíčku
+    // CsKeywordsList is internal - public entry point for package consumers
     /// <summary>
     /// Initializes the C# keyword lists (public entry point, because CsKeywordsList is internal).
     /// </summary>
     public static void InitKeywords() => CsKeywordsList.Init();
 
+    /// <summary>
+    /// Default value for type object.
+    /// </summary>
+    /// <param name="type">The type.</param>
+    /// <returns>The default value for type object result.</returns>
     public static object DefaultValueForTypeObject(string type)
     {
         if (type.Contains("."))
@@ -37,18 +40,24 @@ public static partial class CSharpHelper
             case "ulong":
                 return 0;
             case "DateTime":
-                // Původně tu bylo MinValue kvůli SQLite ale dohodl jsem se že SQLite už nebudu používat argument proto si ušetřím value kódu práci text MSSQL
+                // MinValue was originally here because of SQLite but I agreed with myself that I will no longer use SQLite, so with this argument I save value code work text MSSQL
                 return "new(1900, 1, 1)";
             case "char":
                 throw new Exception(type);
             case "byte" + "[]":
-                // Podporovaný typ pouze value desktopových aplikacích, kde není lsožka sbf
+                // Supported type only in desktop applications where there is no sbf folder
                 return null!;
         }
 
         throw new Exception("Nepodporovaný typ");
     }
 
+    /// <summary>
+    /// Wrap with region.
+    /// </summary>
+    /// <param name="text">The text.</param>
+    /// <param name="regionName">The region name.</param>
+    /// <returns>The wrap with region result.</returns>
     public static string WrapWithRegion(string text, string regionName)
     {
         StringBuilder stringBuilder = new StringBuilder();
@@ -59,9 +68,13 @@ public static partial class CSharpHelper
         return stringBuilder.ToString();
     }
 
+    /// <summary>
+    /// Is keyword.
+    /// </summary>
+    /// <param name="con">The con.</param>
+    /// <returns>The is keyword result.</returns>
     public static bool IsKeyword(string con)
     {
-        //CsKeywords.Init();
         if (CsKeywordsList.Modifier.Contains(con))
         {
             return true;
@@ -120,6 +133,12 @@ public static partial class CSharpHelper
         return false;
     }
 
+    /// <summary>
+    /// Wrap with quote list.
+    /// </summary>
+    /// <param name="tValue">The t value.</param>
+    /// <param name="valueS">The value s.</param>
+    /// <returns>The wrap with quote list result.</returns>
     public static string WrapWithQuoteList(Type tValue, IList valueS)
     {
         StringBuilder stringBuilder = new StringBuilder();
@@ -133,6 +152,11 @@ public static partial class CSharpHelper
         return stringBuilder.ToString().TrimEnd(',');
     }
 
+    /// <summary>
+    /// Wrap with quote.
+    /// </summary>
+    /// <param name="tKey">The t key.</param>
+    /// <param name="keyS">The key s.</param>
     public static void WrapWithQuote(Type tKey, ref string keyS)
     {
         if (tKey == Types.StringType)
